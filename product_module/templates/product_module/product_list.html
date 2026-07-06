@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load poll_extras %}
+
+
+{% block title %}محصولات{% endblock %}
+
+
+{% block body %}
+
+    {% if object_list %}
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-3 col-lg-4 col-md-5" id="margin_filter_product">
+                    <div class="sidebar-filter mt-50">
+                        <div id="size" class="top-filter-head">فیلتر محصولات</div>
+                        <b><a id="size" class="ml-5 text text-black-50" href="{% url 'product_list_page' %}">تمامی محصولات</a></b>
+                        <div class="common-filter">
+                            <div id="size" class="head">برند ها</div>
+                            <form action="#">
+                                <ul>
+                                    {% for brand in brands %}
+                                    	<a class='text-black-50' href="{{ brand.url_title }}"><li class="filter-list"><label
+                                            for="{{ brand_url_title }}">{{ brand.title }}<span>({{ brand.product_set.all|check_is_active }})</span></label></li></a>
+                                    {% endfor %}
+
+                                </ul>
+                            </form>
+                        </div>
+                        <div class="common-filter">
+                            <div id="size" class="head">رنگ ها</div>
+                            <form action="#">
+                                <ul>
+                                    {% for color in colors %}
+                                    	<a class="text-black-50" href="{{ color.url_title }}">
+                                        <li class="filter-list"><label
+                                            for="black">{{ color.title }}<span>({{ color.product_set.all|check_is_active}})</span></label></li>
+                                        </a>
+                                    {% endfor %}
+
+                                </ul>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-9 col-lg-8 col-md-7" id="margin_product_list">
+                    <!-- Start Filter Bar -->
+                    <div class="filter-bar d-flex flex-wrap align-items-center">
+                        <div class="pagination">
+                            {% if page_obj.has_previous %}
+                                <a href="?page={{ page_obj.previous_page_number }}" class="fa fa-angle-double-left"></a>
+                            {% endif %}
+                            {% for page_number in custom_range %}
+                                <a href="?page={{ page_number }}"
+                                   class="{% if page_obj.number == page_number %}active{% endif %} ">{{ page_number }}</a>
+                            {% endfor %}
+
+                            {% if page_obj.has_next %}
+                                <a href="?page={{ page_obj.next_page_number }}" class="fa fa-angle-double-right"></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <!-- End Filter Bar -->
+                    <!-- Start Best Seller -->
+                    <section class="lattest-product-area pb-40 category-list">
+                        <div class="row">
+                            <!-- single product -->
+                            {% for product in object_list %}
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="single-product">
+                                        <a href="{{ product.detail_url }}"><img class="img-fluid"
+                                                                                src="{{ product.image.url }}"
+                                                                                alt=""></a>
+                                        <div class="product-details">
+                                            <h6>{{ product.title }}</h6>
+                                            <div class="price">
+                                                <h6>{{ product.original_price|three_digital_currency }}</h6>
+                                                <h6 class="l-through">{{ product.discounted_price|three_digital_currency }}</h6>
+                                            </div>
+                                            <div class="prd-bottom">
+                                                {% if request.user.is_authenticated %}
+                                                    <a onclick="AddToOrder({{ product.id }},'list')"
+                                                       class="social-info">
+                                                        <span class="ti-bag"></span>
+                                                        <p id="size" class="hover-text">سبد خرید</p>
+                                                    </a>
+                                                {% endif %}
+                                                <a href="{{ product.detail_url }}" class="social-info">
+                                                    <span class="lnr lnr-move"></span>
+                                                    <p id="size" class="hover-text">جزئیات</p>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+
+                        </div>
+                    </section>
+                    <!-- End Best Seller -->
+                    <!-- Start Filter Bar -->
+                    <div class="filter-bar d-flex flex-wrap align-items-center mb-5">
+                        <div class="pagination">
+                            {% if page_obj.has_previous %}
+                                <a href="?page={{ page_obj.previous_page_number }}" class="fa fa-angle-double-left"></a>
+                            {% endif %}
+                            {% for page_number in custom_range %}
+                                <a href="?page={{ page_number }}"
+                                   class="{% if page_obj.number == page_number %}active{% endif %} ">{{ page_number }}</a>
+                            {% endfor %}
+
+                            {% if page_obj.has_next %}
+                                <a href="?page={{ page_obj.next_page_number }}" class="fa fa-angle-double-right"></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <!-- End Filter Bar -->
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <h3 id="alert_margin" class="alert alert-danger text-center">محصولی با این مشخصات یافت نشد</h3>
+    {% endif %}
+
+{% endblock %}

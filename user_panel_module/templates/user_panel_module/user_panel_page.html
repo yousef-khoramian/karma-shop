@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load thumbnail %}
+
+
+{% block title %}
+    پنل کاربری
+{% endblock %}
+
+
+{% block body %}
+    <div class="container" id="margin_forget">
+        <div class="row">
+            <div class="col-md-8 text-right">
+                <form method="post" action="" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form }}
+                    <button id="user_panel_submit" type="submit" class="btn btn-success">ثبت</button>
+                </form>
+            </div>
+            <div class="col-md-4 text-center">
+                {% if user.avatar %}
+                    {% thumbnail user.avatar '180x180' crop='center' as im %}
+                        <img id="border_image" src="{{im.url}}">
+                    {% endthumbnail %}
+                    {% else %}
+                    <img id="border_image" src="{% static 'img/custom/one.png' %}">
+                {% endif %}
+                {% include 'user_panel_module/include/list_group_component.html' %}
+            </div>
+        </div>
+    </div>
+
+
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load thumbnail %}
+
+
+{% block title %}
+    جزئیات مقاله
+{% endblock %}
+
+
+{% block body %}
+
+    <!--================Blog Area =================-->
+    <section class="blog_area single-post-area section_gap">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 posts-list">
+                    <div class="single-post row">
+                        <div class="col-lg-12">
+                            <div class="feature-img">
+                                {% thumbnail object.image '750x350' crop='center' as im %}
+                                    <img class="img-fluid" src="{{ im.url }}" alt="">
+                                {% endthumbnail %}
+                            </div>
+                        </div>
+                        <div class="col-lg-9 col-md-9 blog_details">
+                            <h2>{{ object.title }}</h2>
+                            <p>{{ object.description }}</p>
+                        </div>
+                    </div>
+                    <div id="comment_component">
+                        <div class="comments-area">
+                            <h4>{{ comment_count }} کامنت</h4>
+                            {% for comment in comments %}
+                                <div class="comment-list">
+                                    <div class="single-comment justify-content-between d-flex">
+                                        <div class="user justify-content-between d-flex">
+                                            <div class="thumb">
+                                                {% if comment.user.avatar %}
+                                                    {% thumbnail comment.user.avatar '60x60' crop='center' as im %}
+                                                        <img id="border_image" src='{{ im.url }}' alt="">
+                                                    {% endthumbnail %}
+                                                {% else %}
+                                                    <img id="border_image" src='{% static 'img/custom/one.png' %}'
+                                                         alt="">
+                                                {% endif %}
+                                            </div>
+                                            <div class="desc">
+                                                <h5><a href="#">{{ comment.user.username }}</a></h5>
+                                                <p class="date">{{ comment.date_time }}</p>
+                                                <p id="size" class="comment">{{ comment.message }}</p>
+                                            </div>
+                                        </div>
+                                        <div class="reply-btn">
+                                            <input type="hidden" value="" id="parent_id">
+                                            <a id="cursor_pointer" onclick="ArticleReplyComment({{ comment.id }})"
+                                               class="btn-reply text-uppercase">پاسخ</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {% if comment.articlecomment_set %}
+                                    {% for comment_reply in comment.articlecomment_set.all %}
+                                        <div class="comment-list left-padding">
+                                            <div class="single-comment justify-content-between d-flex">
+                                                <div class="user justify-content-between d-flex">
+                                                    <div class="thumb">
+                                                        {% if comment_reply.user.avatar %}
+                                                            {% thumbnail comment_reply.user.avatar '60x60' crop='center' as im %}
+                                                                <img id="border_image" src='{{ im.url }}' alt="">
+                                                            {% endthumbnail %}
+                                                        {% else %}
+                                                            <img id="border_image"
+                                                                 src='{% static 'img/custom/one.png' %}' alt="">
+                                                        {% endif %}
+                                                    </div>
+                                                    <div class="desc">
+                                                        <h5><a href="#">{{ comment_reply.user.username }}</a></h5>
+                                                        <p class="date">{{ comment_reply.date_time }}</p>
+                                                        <p id="size" class="comment">{{ comment_reply.message }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                {% endif %}
+                            {% endfor %}
+
+                        </div>
+                    </div>
+
+                    <div class="comment-form" id="scroll">
+                        <h4>کامنت</h4>
+                        {% if request.user.is_authenticated %}
+                            <form>
+                                <div class="form-group">
+                                <textarea class="form-control mb-10" rows="5" id="message" name="message"
+                                          placeholder="Messege"
+                                          onfocus="this.placeholder = ''" onblur="this.placeholder = 'Messege'"
+                                          required=""></textarea>
+                                </div>
+                                <a onclick="ArticleComment({{ object.id }})" id="size"
+                                   class="primary-btn submit_btn">ارسال</a>
+                            </form>
+                        {% else %}
+                            <h4 class="alert alert-danger text-center">برای ارسال نظر می بایست به سایت ما <a
+                                    href="{% url 'account_login' %}">ورورد</a> کنید</h4>
+                        {% endif %}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--================Blog Area =================-->
+
+{% endblock %}

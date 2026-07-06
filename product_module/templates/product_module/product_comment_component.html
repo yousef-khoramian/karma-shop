@@ -1,0 +1,24 @@
+{% load thumbnail %}
+{% load static %}
+<div class="review_list">
+    {% for comment in comments %}
+        <div class="review_item">
+            <div class="media">
+                <div class="d-flex">
+                    {% if comment.user.avatar %}
+                        {% thumbnail comment.user.avatar '70x71' crop='center' as im %}
+                            <img id="border_image" src="{{ im.url }}" alt="">
+                        {% endthumbnail %}
+                    {% else %}
+                        <img id="border_image" src="{% static 'img/custom/one.png' %}" alt="">
+                    {% endif %}
+                </div>
+                <div class="media-body">
+                    <h4>{{ comment.user.username }}</h4>
+                </div>
+            </div>
+            <p>{{ comment.message }}</p>
+        </div>
+    {% endfor %}
+
+</div>

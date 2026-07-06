@@ -1,0 +1,48 @@
+#size{
+    font-size: 20px;
+}
+
+#alert_margin{
+    margin: 200px;
+}
+
+#comment_size{
+    border-radius: 40%;
+    font-size: 100px;
+}
+
+.errorlist{
+    color: red;
+}
+
+#margin_forget{
+    margin: 100px;
+}
+
+#form_margin{
+    width: 50%;
+    margin-left: 25%;
+}
+
+#border_image{
+    border-radius: 50%;
+}
+
+#cursor_pointer{
+    cursor: pointer;
+}
+
+#margin_filter_product{
+    margin-top: 50px;
+}
+
+#margin_product_list{
+    margin-top:100px;
+}
+
+#user_panel_submit{
+    margin-top:20px;
+    width:50%;
+    font-size: 20px;
+    margin-right:20%;
+}

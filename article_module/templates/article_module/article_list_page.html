@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load thumbnail %}
+{% load poll_extras %}
+
+{% block title %}
+    مقالات
+{% endblock %}
+
+
+{% block body %}
+
+    {% if object_list %}
+        <!--================Blog Area =================-->
+        <section class="blog_area mt-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="blog_left_sidebar">
+                            {% for article in object_list %}
+                                <article class="row blog_item">
+                                    <div class="col-md-3">
+                                        <div class="blog_info text-right">
+                                            <ul class="blog_meta list">
+                                                <li><a href="{{ article.detail_url }}">{{ article.user.username }}<i
+                                                        class="lnr lnr-user"></i></a></li>
+                                                <li><a href="{{ article.detail_url }}">{{ article.date }}<i
+                                                        class="lnr lnr-calendar-full"></i></a></li>
+                                                <li><a href="{{ article.detail_url }}">{{ article.comment.all.count }}
+                                                    کامنت<i class="lnr lnr-bubble"></i></a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <div class="blog_post">
+                                            {% thumbnail article.image '555x280' crop='center' as im %}
+                                                <a href="{{ article.detail_url }}"><img src="{{ im.url }}" alt=""></a>
+                                            {% endthumbnail %}
+                                            <div class="blog_details">
+                                                <a href="{{ article.detail_url }}">
+                                                    <h2>{{ article.title }}</h2>
+                                                </a>
+                                                <p id="size">{{ article.short_description }}</p>
+                                                <a id="size" href="{{ article.detail_url }}"
+                                                   class="white_bg_btn">جزئیات</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                            {% endfor %}
+
+                            <nav class="blog-pagination justify-content-center d-flex">
+                                <ul class="pagination">
+                                    {% if page_obj.has_previous %}
+                                        <li class="page-item">
+                                            <a href="?page={{ page_obj.previous_page_number }}" class="page-link"
+                                               aria-label="Previous">
+                                        <span aria-hidden="true">
+                                            <span class="lnr lnr-chevron-left"></span>
+                                        </span>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                    {% for page_number in custom_range %}
+                                        <li class="page-item {% if page_obj.number == page_number %}active{% endif %} ">
+                                            <a href="?page={{ page_number }}" class="page-link">{{ page_number }}</a>
+                                        </li>
+                                    {% endfor %}
+
+                                    {% if page_obj.has_next %}
+                                        <li class="page-item">
+                                            <a href="?page={{ page_obj.next_page_number }}" class="page-link"
+                                               aria-label="Next">
+                                        <span aria-hidden="true">
+                                            <span class="lnr lnr-chevron-right"></span>
+                                        </span>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--================Blog Area =================-->
+    {% else %}
+        <h3 id="alert_margin" class="alert alert-danger text-center">مقاله ای با این مشخصات یافت نشد</h3>
+    {% endif %}
+
+{% endblock %}

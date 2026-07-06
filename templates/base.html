@@ -1,0 +1,236 @@
+{% load static %}
+{% load poll_extras %}
+
+{#<!DOCTYPE html>#}
+<html lang="zxx" class="no-js">
+
+<head>
+    <!-- Mobile Specific Meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Favicon-->
+    <link rel="shortcut icon" href="{% static 'img/fav.png' %}">
+    <!-- Author Meta -->
+    <meta name="author" content="CodePixar">
+    <!-- Meta Description -->
+    <meta name="description" content="">
+    <!-- Meta Keyword -->
+    <meta name="keywords" content="">
+    <!-- meta character set -->
+    <meta charset="UTF-8">
+    <!-- Site Title -->
+    <title>{% block title %}Karma Shop{% endblock %}</title>
+    <!--
+        CSS
+        ============================================= -->
+    {% include 'include/css_refrences.html' %}
+</head>
+
+<body>
+
+<!-- Start Header Area -->
+<header class="header_area sticky-header">
+    <div class="main_menu">
+        <nav class="navbar navbar-expand-lg navbar-light main_box">
+            <div class="container">
+                <!-- Brand and toggle get grouped for better mobile display -->
+                <a class="navbar-brand logo_h" href="{% url 'home_page' %}"><img src="{% static 'img/logo.png' %}"
+                                                                                 alt=""></a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse"
+                        data-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                <div class="collapse navbar-collapse offset" id="navbarSupportedContent">
+                    <ul class="nav navbar-nav menu_nav ml-auto">
+                        <li class="nav-item {% active_url 'contact_us_page' %}"><a id="size" class="nav-link" href="{% url 'contact_us_page' %}">تماس با ما</a></li>
+                        <li class="nav-item {% active_url 'account_login' 'account_signup' 'account_logout' 'account_reset_password' 'account_reset_password_done' 'account_reset_password_from_key' 'account_reset_password_from_key_done' %} submenu dropdown">
+                            <a id="size" href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button"
+                               aria-haspopup="true"
+                               aria-expanded="false">صفحات</a>
+                            <ul class="dropdown-menu">
+                                {% if request.user.is_authenticated %}
+                                    <li class="nav-item"><a id="size" class="nav-link fa fa-sign-out"
+                                                            href='{% url 'account_logout' %}'>خروج</a></li>
+                                {% else %}
+                                    <li class="nav-item {% active_url 'account_login' 'account_signup' 'account_logout' 'account_reset_password' 'account_reset_password_done' 'account_reset_password_from_key' 'account_reset_password_from_key_done' %}">
+                                        <a id="size" class="nav-link" href='{% url 'account_login' %}'>ثبت
+                                            نام / ورود</a></li>
+                                {% endif %}
+                            </ul>
+                        </li>
+                         <li class="nav-item {% active_url 'article_list_page' 'article_detail_page' %}">
+                            <a id="size" class="nav-link" href='{% url 'article_list_page' %}'>مقالات</a></li>
+                        <li class="nav-item {% active_url 'product_list_page' 'product_list_filter_page' 'product_detail_page' 'user_basket_page' %}
+                         submenu dropdown">
+                            <a id="size" href="{% url 'product_list_page' %}" class="nav-link dropdown-toggle"
+                               data-toggle="dropdown" role="button" aria-haspopup="true"
+                               aria-expanded="false">فروشگاه</a>
+                            <ul class="dropdown-menu">
+                                <li class="nav-item {% active_url 'product_list_page' 'product_list_filter_page' 'product_detail_page' %}">
+                                    <a id="size" class="nav-link" href="{% url 'product_list_page' %}">محصولات</a></li>
+                                <li class="nav-item {% active_url 'user_basket_page' %}">
+                                    <a id="size" class="nav-link" href="{% url 'user_basket_page' %}">سبد خرید</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item {% active_url 'home_page' %}"><a id="size" class="nav-link" href="{% url 'home_page' %}">خانه</a></li>
+                        {% if request.user.is_authenticated %}
+                            {% if request.user.is_superuser %}
+                                <li class="nav-item {% active_url 'user_panel_page' 'user_panel_edit_pass_page' %}"><a id="size" class="nav-link fa fa-user" href="{% url 'user_panel_page' %}">پنل کاربری</a></li>
+                                <li class="nav-item"><a id="size" class="nav-link fa fa-user-secret" href="/admin/">پنل
+                                    ادمین</a></li>
+                            {% else %}
+                                <li class="nav-item"><a id="size" class="nav-link fa fa-user"
+                                                        href="{% url 'user_panel_page' %}">پنل
+                                    کاربری</a></li>
+                            {% endif %}
+                        {% endif %}
+
+                    </ul>
+                    <ul class="nav navbar-nav navbar-right">
+                        <li class="nav-item"><a href="{% url 'user_basket_page' %}" class="cart"><span
+                                class="ti-bag"></span></a></li>
+                        <li class="nav-item">
+                            <button class="search"><span class="lnr lnr-magnifier" id="search"></span></button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <div class="search_input" id="search_input_box">
+        <div class="container">
+            <form class="d-flex justify-content-between" method="get" action="
+            {% if request.resolver_match.url_name == 'article_list_page' or request.resolver_match.url_name == 'article_detail_page' %}
+            	{% url 'article_list_page' %}
+            	{% else %}
+            	{% url 'product_list_page' %}
+            {% endif %}
+">
+                <input name="search" type="text" class="form-control" id="search_input" placeholder="Search Here">
+                <button type="submit" class="btn"></button>
+                <span class="lnr lnr-cross" id="close_search" title="Close Search"></span>
+            </form>
+        </div>
+    </div>
+</header>
+<!-- End Header Area -->
+
+<!-- start banner Area -->
+{% if request.resolver_match.url_name == 'home_page' %}
+    <section class="banner-area">
+        <div class="container">
+            <div class="row fullscreen align-items-center justify-content-start">
+                <div class="col-lg-12">
+                    <div class="active-banner-slider owl-carousel">
+                        <!-- single-slide -->
+                        {% for banner in banners %}
+                            <div class="row single-slide align-items-center d-flex">
+                                <div class="col-lg-5 col-md-6">
+                                    <div class="banner-content">
+                                        <h1>{{ banner.title }}</h1>
+                                        <h4>{{ banner.description }}</h4>
+                                    </div>
+                                </div>
+                                <div class="col-lg-7">
+                                    <div class="banner-img">
+                                        <img class="img-fluid" src="{{ banner.image.url }}" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+
+                        <!-- single-slide -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% else %}
+    <section class="banner-area organic-breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-banner d-flex flex-wrap align-items-center justify-content-end">
+                <div class="col-first">
+                    <h1>
+                        {% if request.resolver_match.url_name == 'product_list_page' %}محصولات{% endif %}
+                        {% if request.resolver_match.url_name == 'product_list_filter_page' %}محصولات{% endif %}
+                        {% if request.resolver_match.url_name == 'product_detail_page' %}جزئیات محصول{% endif %}
+                        {% if request.resolver_match.url_name == 'account_login' %}ورود / ثبت نام{% endif %}
+                        {% if request.resolver_match.url_name == 'account_signup' %}ثبت نام{% endif %}
+                        {% if request.resolver_match.url_name == 'account_reset_password' %}فراموشی رمز عبور{% endif %}
+                        {% if request.resolver_match.url_name == 'account_reset_password_done' %}تایید فراموشی روز
+                            عبور{% endif %}
+                        {% if request.resolver_match.url_name == 'account_reset_password_from_key' %}ویرایش رمز
+                            عبور{% endif %}
+                        {% if request.resolver_match.url_name == 'account_reset_password_from_key_done' %}تایید ویرایش
+                            رمز عبور{% endif %}
+                        {% if request.resolver_match.url_name == 'user_basket_page' %}سبد خرید{% endif %}
+                        {% if request.resolver_match.url_name == 'article_list_page' %}مقالات{% endif %}
+                        {% if request.resolver_match.url_name == 'article_detail_page' %}جزئیات مقاله{% endif %}
+                        {% if request.resolver_match.url_name == 'contact_us_page' %}تماس با ما{% endif %}
+                        {% if request.resolver_match.url_name == 'user_panel_page' %}پروفایل{% endif %}
+                        {% if request.resolver_match.url_name == 'user_panel_edit_pass_page' %}تغیر رمز عبور{% endif %}
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endif %}
+<!-- End banner Area -->
+
+
+{% block body %}{% endblock %}
+
+<!-- start footer Area -->
+<footer class="footer-area section_gap">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3  col-md-6 col-sm-6">
+                <div class="single-footer-widget">
+                    <h6>درباره ی ما</h6>
+                    <p>{{ site_setting.about_us }}</p>
+                </div>
+            </div>
+            <div class="col-lg-6  col-md-8 col-sm-8">
+                <div class="single-footer-widget text-center">
+                    <h6>دسترسی سریع</h6>
+                    <ul>
+                        <li><a id="size" href="{% url 'home_page' %}">خانه</a></li>
+                        <li><a id="size" href="{% url 'product_list_page' %}">فروشگاه</a></li>
+                        <li><a id="size" href="{% url 'article_list_page' %}">مقالات</a></li>
+                        <li><a id="size" href="{% url 'contact_us_page' %}">تماس با ما</a></li>
+                    </ul>
+
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 col-sm-6">
+                <div class="single-footer-widget">
+                    <h6>ما را دنبال کنید</h6>
+                    <p>{{ site_setting.email}}</p>
+                    <div class="footer-social d-flex align-items-center">
+                        {% if site_setting.telegram_user_name %}
+                            <a href="//t.me/{{ site_setting.telegram_user_name }}"><i class="fa fa-telegram"></i></a>
+                        {% endif %}
+                        {% if site_setting.github_user_name %}
+                            <a href="//github.com/{{ site_setting.github_user_name }}"><i class="fa fa-github"></i></a>
+                        {% endif %}
+                        {% if site_setting.linkedin_user_name %}
+                            <a href="//linkedin.com/{{ site_setting.linkedin_user_name }}"><i class="fa fa-linkedin"></i></a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom d-flex justify-content-center align-items-center flex-wrap">
+            <p id="size" class="footer-text m-0">تمامی حقوق محفوظ است 2026 @ توسعه و پیاده سازی بک اند توسط یوسف خرمیان</p>
+        </div>
+    </div>
+</footer>
+<!-- End footer Area -->
+
+{% include 'include/js_refrences.html' %}
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+	تماس با ما
+{% endblock %}
+
+
+{% block body %}
+
+    <!--================Contact Area =================-->
+	<section class="contact_area section_gap_bottom mt-5">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-3">
+					<div class="contact_info">
+						<div class="info_item">
+							<i class="lnr lnr-phone-handset"></i>
+							<h6><a href="#">{{ site_setting.phone_number }}</a></h6>
+							<p>تماس از ساعت 9 صبح تا 6 بعد از ظهر</p>
+						</div>
+						<div class="info_item">
+							<i class="lnr lnr-envelope"></i>
+							<h6>{{ site_setting.email}}</h6>
+							<p>هر زمان و در هر مکان با ما در ارتباط باشید</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-9">
+					<form class="row contact_form ml-5" action="" method="post">
+                        {% csrf_token %}
+						<div class="col-md-8">
+							<div class="form-group">
+								<textarea class="form-control" name="message" id="message" rows="1" placeholder="Enter Message" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter Message'"></textarea>
+							</div>
+						</div>
+						<div class="col-md-8 text-center">
+							<button id="size" type="submit" value="submit" class="primary-btn">ارسال</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!--================Contact Area =================-->
+
+{% endblock %}

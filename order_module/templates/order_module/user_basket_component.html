@@ -1,0 +1,93 @@
+{% load thumbnail %}
+{% load poll_extras %}
+
+{% if orders %}
+    	<!--================Cart Area =================-->
+    <section class="cart_area">
+        <div class="container">
+            <div class="cart_inner">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th id="size" scope="col">محصول</th>
+                                <th id="size" scope="col">قیمت</th>
+                                <th id="size" scope="col">تعداد</th>
+                                <th id="size" scope="col">قیمت کل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                                <tr>
+                                <td>
+                                    <div class="media">
+                                        <div class="d-flex">
+                                            {% thumbnail order.product.image '150x100' crop='center' as im %}
+                                                <a href="{{ order.product.detail_url }}"><img src="{{im.url}}" alt=""></a>
+                                            {% endthumbnail %}
+                                        </div>
+                                        <div class="media-body">
+                                            <p>{{ order.product.title}}</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <h5>{{ order.product.original_price|three_digital_currency}}</h5>
+                                </td>
+                                <td>
+                                    <div class="product_count">
+                                        <input type="text" name="qty" id="sst" maxlength="12" value="{{ order.count }}" title="Quantity:"
+                                            class="input-text qty">
+                                        <button onclick="ChangeCountOrder({{ order.product.id }},'increase')" class="increase items-count"><i class="lnr lnr-chevron-up"></i></button>
+                                        <button onclick="ChangeCountOrder({{ order.product.id }},'decrease')" class="reduced items-count"><i class="lnr lnr-chevron-down"></i></button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <h5>{{order.total_price|three_digital_currency}}</h5>
+                                </td>
+                                <td>
+                                    <i onclick="DeleteItemOrder({{ order.product.id }})" class="btn btn-danger fa fa-times"></i>
+                                </td>
+                            </tr>
+                            {% endfor %}
+
+                            <tr>
+                                <td>
+
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    <h4>قیمت کل</h4>
+                                </td>
+                                <td>
+                                    <h5>{{total_price|three_digital_currency}}</h5>
+                                </td>
+                            </tr>
+                            <tr class="out_button_area">
+                                <td>
+
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                    <div class="checkout_btn_inner d-flex align-items-center pull-right">
+                                        <a id="size" class="primary-btn text-center" href="#">خرید</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--================End Cart Area =================-->
+        {% else %}
+        <h4 id="alert_margin" class="alert alert-danger text-center">سبد خرید شما خالی است برای اضافه کردن به <a href="{% url 'product_list_page' %}">محصولات</a> بروید</h4>
+    {% endif %}

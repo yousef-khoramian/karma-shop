@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block title %}ورود{% endblock %}
+
+
+{% block body %}
+
+    {% if request.user.is_authenticated %}
+        <div id="margin_forget" class="text-center">
+            <h4 class="alert alert-danger ">شما در سایت ما ورورد کرده اید</h4>
+            <a href="{% url 'home_page' %}" class=" btn btn-danger text-white fa fa-sign-out">برگشت</a>
+        </div>
+    {% else %}
+        <!--================Login Box Area =================-->
+    <section class="login_box_area section_gap">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="login_box_img">
+                        <img class="img-fluid" src="{% static 'img/login.jpg' %}" alt="">
+                        <div class="hover">
+                            <h4>ثبت نام کرده اید؟</h4>
+                            <p id="size">اگر در سایت ما ثبت نام نکرده اید روی گزینه ی ثبت نام کلیک کنید</p>
+                            <a id="size" class="primary-btn" href="{% url 'account_signup' %}">ثبت نام</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="login_form_inner">
+                        <h2>ورود</h2>
+                        <form class="row login_form" action="" method="post" id="contactForm"
+                              novalidate="novalidate">
+                            {% csrf_token %}
+                            <div class="col-md-12 form-group">
+                                {% render_field form.login class='form-control' %}
+                                {{ form.login.errors }}
+                                {% render_field form.password class='form-control' %}
+                                {{ form.password.errors }}
+                                {{ form.non_field_errors }}
+                            </div>
+                            <div class="col-md-12 form-group">
+                                <button id="size" type="submit" value="submit" class="primary-btn">ورود</button>
+                                {% if not request.user.is_authenticated %}
+                                    <a href="{% url 'account_reset_password' %}">فراموشی رمز عبور؟</a>
+                                {% endif %}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--================End Login Box Area =================-->
+{% endif %}
+{% endblock %}
